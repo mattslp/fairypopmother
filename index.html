@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fairy Popmother | Handmade cake pops by the dozen</title>
+<meta name="description" content="Handmade cake pops for birthdays, weddings and ordinary Tuesdays. Design your own or pick a storybook flavor, then order by the dozen.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 16v15' stroke='%233B1438' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='12' r='11' fill='%23D11D66'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@600;700&display=swap" rel="stylesheet">
+
+<script>
+/* ============================================================
+   EDIT YOUR SHOP HERE. Everything you're likely to change is in
+   this block.
+   ============================================================ */
+const SHOP = {
+  // 1. Get a free key at https://web3forms.com using the email address
+  //    where you want orders to arrive. Paste it between the quotes.
+  //    (It is safe for this key to be public.)
+  accessKey: "YOUR_ACCESS_KEY_HERE",
+
+  // 2. Optional. Shown in the footer, and offered as a backup if the
+  //    form can't send. Leave "" to keep your address off the page.
+  contactEmail: "",
+
+  // 3. Prices are per dozen, in dollars. Use null to hide a price.
+  customPrice: 42,
+
+  // 4. Fewest days' notice you need. Earlier dates can't be picked.
+  noticeDays: 5,
+
+  // 5. Set to false if you only do pickup.
+  offersDelivery: true,
+
+  // 6. The menu. cake / coating / topping must match an id further down.
+  //    drizzle is any color, or null for none.
+  menu: [
+    { name: "Glass Slipper",      text: "Vanilla cake in pale blue white chocolate, rolled in sugar pearls.", cake: "vanilla",   coating: "blue",      topping: "pearls",    drizzle: null,      price: 38 },
+    { name: "Pumpkin Coach",      text: "Pumpkin spice cake, orange coating and a white chocolate drizzle.",  cake: "pumpkin",   coating: "orange",    topping: "none",      drizzle: "#FFF6E3", price: 38 },
+    { name: "Stroke of Midnight", text: "Chocolate cake, dark chocolate and a scatter of gold stars.",        cake: "chocolate", coating: "dark",      topping: "stars",     drizzle: null,      price: 40 },
+    { name: "Rose Red",           text: "Red velvet cake under raspberry coating with a pink drizzle.",       cake: "velvet",    coating: "raspberry", topping: "none",      drizzle: "#FFC2DA", price: 40 },
+    { name: "Golden Goose",       text: "Lemon cake in butter-yellow coating with sugar pearls.",             cake: "lemon",     coating: "yellow",    topping: "pearls",    drizzle: null,      price: 38 },
+    { name: "Sugar Plum",         text: "Funfetti cake, lilac coating and far too many sprinkles.",           cake: "funfetti",  coating: "lilac",     topping: "sprinkles", drizzle: null,      price: 38 }
+  ],
+
+  // Choices offered in the "design your own" pop at the top.
+  cakes: [
+    { id: "vanilla",   name: "Vanilla",       color: "#F3D798" },
+    { id: "chocolate", name: "Chocolate",     color: "#6B3A2A" },
+    { id: "velvet",    name: "Red velvet",    color: "#A62233" },
+    { id: "lemon",     name: "Lemon",         color: "#F7E27A" },
+    { id: "funfetti",  name: "Funfetti",      color: "#F8E4B8" },
+    { id: "pumpkin",   name: "Pumpkin spice", color: "#C9762F" }
+  ],
+  coatings: [
+    { id: "raspberry", name: "Raspberry",      color: "#D11D66" },
+    { id: "yellow",    name: "Butter yellow",  color: "#FFCF4D" },
+    { id: "blue",      name: "Pale blue",      color: "#A9DBEE" },
+    { id: "lilac",     name: "Lilac",          color: "#C08BDD" },
+    { id: "orange",    name: "Orange",         color: "#F28A2E" },
+    { id: "white",     name: "White",          color: "#FFF8EC" },
+    { id: "dark",      name: "Dark chocolate", color: "#43221C" }
+  ],
+  toppings: [
+    { id: "sprinkles", name: "Rainbow sprinkles" },
+    { id: "stars",     name: "Gold stars" },
+    { id: "pearls",    name: "Sugar pearls" },
+    { id: "none",      name: "Plain" }
+  ]
+};
+/* ===================== END OF EASY EDITS ===================== */
+</script>
+
+<style>
+:root {
+  --plum: #3B1438;
+  --raspberry: #C4175D;
+  --periwinkle: #B4BCFF;
+  --butter: #FFD968;
+  --icing: #FFFFFF;
+  --blush: #FFE3EE;
+  --display: "Grenze Gotisch", "Luminari", Georgia, serif;
+  --body: "Albert Sans", "Segoe UI", system-ui, sans-serif;
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { margin: 0; font: 400 1.0625rem/1.55 var(--body); color: var(--plum); background: var(--icing); }
+h1, h2, h3, p, ul, ol, fieldset { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: .95; text-wrap: balance; }
+h2 { font-size: clamp(2.75rem, 6vw, 4.5rem); }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
+.wrap { max-width: 78rem; margin-inline: auto; padding-inline: var(--gutter); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.btn { display: inline-block; border: 0; border-radius: 99px; background: var(--raspberry); color: #fff; font-weight: 700; padding: .85rem 1.6rem; text-decoration: none; }
+.btn:hover { background: var(--plum); }
+
+/* Header */
+.top { position: sticky; top: 0; z-index: 10; background: var(--periwinkle); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.25rem; }
+.brand { font: 700 clamp(1.6rem, 5vw, 2rem)/1 var(--display); text-decoration: none; }
+.top nav { display: flex; align-items: center; gap: 1.75rem; }
+.top nav a { font-weight: 500; text-underline-offset: .3em; }
+.top nav a:not(:hover) { text-decoration: none; }
+.top nav .basket::first-letter { text-transform: uppercase; }
+.top nav .basket { display: inline-block; background: var(--plum); color: #fff; border-radius: 99px; padding: .55rem 1.1rem; white-space: nowrap; }
+
+/* Hero: the pop you dress */
+.hero { background: var(--periwinkle); overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); grid-template-areas: "words pop" "builder pop"; column-gap: 3rem; }
+.words { grid-area: words; padding-top: clamp(1.5rem, 4vw, 3.5rem); }
+.words h1 { font-size: clamp(3.5rem, 8.4vw, 7rem); line-height: .84; }
+.words p { max-width: 33rem; margin-top: 1.4rem; font-size: 1.2rem; }
+.stage { grid-area: pop; position: relative; min-height: 34rem; }
+.stage svg.pop { position: absolute; left: 45%; bottom: -5.5rem; height: calc(100% + 4rem); max-height: min(60rem, 70vw); transform: translateX(-50%) rotate(9deg); transform-origin: 50% 100%; overflow: visible; }
+.spark { position: absolute; left: 0; top: 0; width: 1.6rem; height: 1.6rem; fill: #fff; pointer-events: none; }
+.builder { grid-area: builder; padding: 2rem 0 3.5rem; display: grid; gap: 1.35rem; }
+legend { padding: 0; font-weight: 700; margin-bottom: .55rem; }
+legend span { font-weight: 400; }
+.opts { display: flex; flex-wrap: wrap; gap: .5rem; }
+.opts label { position: relative; cursor: pointer; }
+.opts input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.opts .chip { display: block; padding: .45rem .95rem; border-radius: 99px; background: #DDE1FF; }
+.opts .dot { display: block; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 3px solid var(--periwinkle); box-shadow: 0 0 0 1px rgba(59,20,56,.35); }
+.opts label:hover .chip { background: #fff; }
+.opts input:checked + .chip { background: var(--plum); color: #fff; }
+.opts input:checked + .dot { box-shadow: 0 0 0 3px var(--plum); }
+.opts input:focus-visible + span { outline: 3px solid var(--plum); outline-offset: 4px; }
+.builder .go { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: .3rem; }
+
+/* Menu: pops standing in a display rail */
+.menu { padding-block: clamp(4rem, 8vw, 6.5rem); }
+.menu .intro { max-width: 36rem; margin-top: 1rem; }
+.rail { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: 2.5rem; row-gap: 3rem; }
+.rail li { display: flex; flex-direction: column; }
+.rail .stand { display: flex; justify-content: center; border-bottom: 1.1rem solid var(--plum); }
+.rail svg.pop { width: min(82%, 9.5rem); height: auto; display: block; }
+.rail .stick { fill: #DCCFE2; }
+.rail .info { display: flex; flex-direction: column; flex: 1; align-items: flex-start; padding: 1.1rem 1rem 0 0; }
+.rail h3 { font-size: 1.75rem; }
+.rail p { font-size: .97rem; margin: .5rem 0 .9rem; }
+.rail .price { margin: auto 0 .7rem; font-weight: 700; }
+.add { border: 2px solid var(--raspberry); background: #fff; color: var(--raspberry); font-weight: 700; border-radius: 99px; padding: .5rem 1rem; }
+.add:hover { background: var(--raspberry); color: #fff; }
+
+/* Order */
+.order { background: var(--butter); padding-block: clamp(4rem, 8vw, 6.5rem); }
+.order .wrap > p { max-width: 38rem; margin-top: 1rem; }
+.order-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 4.5rem); margin-top: 2.5rem; align-items: start; }
+.order h3 { font-size: 2.1rem; margin-bottom: 1rem; }
+.list { position: sticky; top: 6rem; }
+.lines li { display: grid; grid-template-columns: 1fr auto; gap: .4rem 1rem; align-items: center; padding: .9rem 0; border-top: 2px solid var(--plum); }
+.lines small { display: block; font-size: .93rem; }
+.qty { display: flex; align-items: center; gap: .3rem; }
+.qty button { width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 2px solid var(--plum); background: transparent; font-weight: 700; line-height: 1; }
+.qty button:hover { background: var(--plum); color: #fff; }
+.qty output { min-width: 1.8rem; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+.total { border-top: 2px solid var(--plum); padding-top: .9rem; font-weight: 700; display: flex; justify-content: space-between; gap: 1rem; }
+.empty { border-top: 2px solid var(--plum); padding-top: .9rem; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem 1.25rem; }
+.fields .full { grid-column: 1 / -1; }
+.field label { display: block; font-weight: 700; margin-bottom: .35rem; }
+.field label span { font-weight: 400; }
+.field input, .field select, .field textarea { width: 100%; min-height: 3.1rem; padding: .7rem .9rem; border: 2px solid var(--plum); border-radius: .5rem; background: #fff; }
+.field textarea { min-height: 6.5rem; resize: vertical; display: block; }
+.order .opts .chip { background: #FFF0BF; border: 2px solid var(--plum); padding: .55rem 1.2rem; }
+.order .opts input:checked + .chip { background: var(--plum); }
+.trap { position: absolute; left: -9999px; }
+.status { padding: 1rem 1.15rem; background: #fff; border-radius: .5rem; border: 2px solid var(--raspberry); }
+.done { background: #fff; padding: clamp(1.75rem, 4vw, 3rem); border-radius: .5rem; }
+.done h3 { font-size: clamp(2.4rem, 5vw, 3.5rem); }
+.done pre { font: inherit; white-space: pre-wrap; margin: 1rem 0 1.5rem; }
+[hidden] { display: none !important; }
+
+/* Steps + footer */
+.steps { background: var(--blush); padding-block: clamp(4rem, 7vw, 6rem); }
+.steps ol { counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 3rem; margin-top: 2.25rem; }
+.steps li { counter-increment: s; }
+.steps li::before { content: counter(s); font: 700 3.5rem/1 var(--display); color: var(--raspberry); }
+.steps h3 { font-size: 1.85rem; margin: .25rem 0 .5rem; }
+footer { background: var(--plum); color: #fff; padding-block: 3rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 1rem 2rem; }
+footer :focus-visible { outline-color: #fff; }
+
+@media (max-width: 62rem) {
+  .rail { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 48rem) {
+  .top nav a:not(.basket) { display: none; }
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); grid-template-areas: "words" "pop" "builder"; }
+  .stage { min-height: 0; height: 21rem; margin-top: 1rem; overflow: hidden; margin-inline: calc(var(--gutter) * -1); }
+  .stage svg.pop { height: 28rem; max-height: none; left: 50%; bottom: auto; top: .5rem; transform-origin: 50% 25%; }
+  .builder { background: #DDE1FF; position: relative; padding: 1.75rem var(--gutter) 2.75rem; margin-inline: calc(var(--gutter) * -1); }
+  .builder .chip { background: #fff; }
+  .builder .dot { border-color: #DDE1FF; }
+  .brand { white-space: nowrap; }
+  .top .brand { font-size: 1.5rem; }
+  .basket .long { display: none; }
+  .rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .order-grid, .steps ol { grid-template-columns: minmax(0, 1fr); }
+  .list { position: static; }
+}
+@media (max-width: 30rem) { .fields { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Fairy Popmother</a>
+    <nav aria-label="Main">
+      <a href="#menu">Flavors</a>
+      <a href="#how">How it works</a>
+      <a class="basket" href="#order"><span class="long">Your </span>order: <span id="count">0</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="words">
+        <h1>A wand with cake on the end</h1>
+        <p>Handmade cake pops for birthdays, weddings and ordinary Tuesdays. Dress one up here, then order it by the dozen.</p>
+      </div>
+      <div class="stage" id="stage"></div>
+      <form class="builder" id="builder">
+        <fieldset><legend>Cake inside</legend><div class="opts" id="opt-cake"></div></fieldset>
+        <fieldset><legend>Coating: <span id="coat-name"></span></legend><div class="opts" id="opt-coating"></div></fieldset>
+        <fieldset><legend>Topping</legend><div class="opts" id="opt-topping"></div></fieldset>
+        <div class="go"><button class="btn" type="submit">Add a dozen of these</button><span id="custom-price"></span></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <h2>Pops from the storybook</h2>
+      <p class="intro">Six flavors we've already dreamed up for you. All sold by the dozen, and you can mix as many as you like in one order.</p>
+      <ul class="rail" id="rail"></ul>
+    </div>
+  </section>
+
+  <section class="steps" id="how">
+    <div class="wrap">
+      <h2>How ordering works</h2>
+      <ol>
+        <li><h3>Send your order</h3><p>Pick your pops, choose a date and tell us anything we should know. You don't pay anything yet.</p></li>
+        <li><h3>We write back</h3><p>We'll email you to confirm the date and final price, and to arrange payment.</p></li>
+        <li><h3>Pops appear</h3><p id="step3">Collect them, or have them delivered, on the day we've agreed.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="order" id="order">
+    <div class="wrap">
+      <h2>Place your order</h2>
+      <p>This sends us a request, and nothing is charged. Your order is confirmed once we've emailed you back.</p>
+      <noscript><p><strong>The order form needs JavaScript. Please turn it on in your browser and reload.</strong></p></noscript>
+
+      <div class="order-grid" id="order-grid">
+        <div class="list">
+          <h3>Your pops</h3>
+          <p class="empty" id="empty">Nothing here yet. <a href="#menu">Pick a flavor</a> or <a href="#top">design your own</a>.</p>
+          <ul class="lines" id="lines"></ul>
+          <p class="total" id="total" hidden></p>
+        </div>
+
+        <form id="order-form">
+          <h3>Your details</h3>
+          <div class="fields">
+            <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="f-phone">Phone <span>(optional)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+            <div class="field"><label for="f-date">Date you need them</label><input id="f-date" name="date" type="date" required></div>
+            <fieldset class="full" id="method"><legend>How will you get them?</legend>
+              <div class="opts">
+                <label><input type="radio" name="method" value="Pickup" checked><span class="chip">Pickup</span></label>
+                <label><input type="radio" name="method" value="Delivery"><span class="chip">Delivery</span></label>
+              </div>
+            </fieldset>
+            <div class="field full" id="address-field" hidden><label for="f-address">Delivery address</label><input id="f-address" name="address" autocomplete="street-address"></div>
+            <div class="field full"><label for="f-allergies">Allergies we should know about <span>(optional)</span></label><input id="f-allergies" name="allergies"></div>
+            <div class="field full"><label for="f-notes">Notes <span>(optional)</span></label><textarea id="f-notes" name="notes" placeholder="Party theme, colors to match, anything else"></textarea></div>
+            <label class="trap" aria-hidden="true">Leave this unticked <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
+            <div class="status full" id="status" role="alert" hidden></div>
+            <div class="full"><button class="btn" id="send" type="submit">Send order</button></div>
+          </div>
+        </form>
+      </div>
+
+      <div class="done" id="done" tabindex="-1" hidden>
+        <h3>Your order is on its way to us</h3>
+        <pre id="done-text"></pre>
+        <button class="btn" id="again" type="button">Start another order</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="brand">Fairy Popmother</span>
+    <a id="foot-mail" hidden></a>
+  </div>
+</footer>
+<div class="sr" id="live" aria-live="polite"></div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const find = (list, id) => list.find(x => x.id === id) || list[0];
+  const money = n => "$" + (Number.isInteger(n) ? n : n.toFixed(2));
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Drawing a cake pop ---------- */
+  let uid = 0;
+  const STAR = "M0-9 2.6-2.8 9-2.4 4 1.7 5.7 8 0 4.4-5.7 8-4 1.7-9-2.4-2.6-2.8Z";
+  // Evenly scattered points inside the ball
+  const scatter = (n, r) => Array.from({ length: n }, (_, i) => {
+    const a = i * 2.39996, d = r * Math.sqrt((i + .5) / n);
+    return [110 + d * Math.cos(a), 110 + d * Math.sin(a), (i * 67) % 180];
+  });
+  function toppingSVG(id) {
+    const candy = ["#fff", "#FFD968", "#7FD6C2", "#FF8FB8", "#8FA0FF"];
+    if (id === "sprinkles") return scatter(48, 88).map(([x, y, r], i) =>
+      `<rect x="-7" y="-2.3" width="14" height="4.6" rx="2.3" fill="${candy[i % 5]}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r})"/>`).join("");
+    if (id === "stars") return scatter(20, 86).map(([x, y, r], i) =>
+      `<path d="${STAR}" fill="#FFC933" stroke="#B87A00" stroke-width=".8" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r}) scale(${i % 3 ? .85 : 1.2})"/>`).join("");
+    if (id === "pearls") return scatter(60, 90).map(([x, y], i) =>
+      `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i % 3 ? 3.4 : 4.8}" fill="#fff" stroke="#3B1438" stroke-opacity=".22"/>`).join("");
+    return "";
+  }
+  function popSVG({ cake, coating, topping, drizzle }, stick = 210) {
+    const k = "p" + (++uid), cakeC = find(SHOP.cakes, cake), coatC = find(SHOP.coatings, coating).color;
+    const crumbs = scatter(70, 95).filter(([x, y]) => x > 110 && y < 110).map(([x, y], i) =>
+      `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${2 + i % 3}" fill="${cakeC.id === "funfetti" ? ["#D11D66", "#4FA3D9", "#5DB075", "#F28A2E"][i % 4] : "#000"}" opacity="${cakeC.id === "funfetti" ? .9 : .13}"/>`).join("");
+    return `<svg class="pop" viewBox="0 0 220 ${200 + stick}" aria-hidden="true" focusable="false">
+      <defs>
+        <mask id="${k}a"><rect width="220" height="230" fill="#fff"/><g fill="#000"><circle cx="196" cy="34" r="33"/><circle cx="157" cy="7" r="19"/><circle cx="213" cy="74" r="19"/></g></mask>
+        <mask id="${k}b"><rect width="220" height="230" fill="#fff"/><g fill="#000"><circle cx="150" cy="38" r="23"/><circle cx="163" cy="68" r="23"/><circle cx="187" cy="86" r="21"/><circle cx="184" cy="36" r="42"/><circle cx="142" cy="12" r="19"/></g></mask>
+        <clipPath id="${k}c"><circle cx="110" cy="110" r="100"/></clipPath>
+      </defs>
+      <rect class="stick" x="103" y="190" width="14" height="${stick + 20}" fill="#fff"/><rect x="112" y="190" width="5" height="${stick + 20}" fill="#3B1438" opacity=".16"/>
+      <g mask="url(#${k}a)">
+        <circle cx="110" cy="110" r="97" fill="${cakeC.color}"/>${crumbs}
+        <g mask="url(#${k}b)">
+          <path d="M92 200q4 16 18 16t18-16Z" fill="${coatC}"/>
+          <circle cx="110" cy="110" r="100" fill="${coatC}"/>
+          <g clip-path="url(#${k}c)">
+            ${drizzle ? `<path d="M-10 52 L190 20 L10 88 L225 70 L0 126 L225 112 L10 164 L215 154 L40 200" fill="none" stroke="${esc(drizzle)}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>` : ""}
+            ${toppingSVG(topping)}
+            <path d="M210 60A100 100 0 0 1 20 158 A112 112 0 0 0 210 60Z" fill="#3B1438" opacity=".13"/>
+          </g>
+          <path d="M32 96a80 80 0 0 1 36-54" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".6"/>
+        </g>
+      </g></svg>`;
+  }
+
+  /* ---------- Design your own ---------- */
+  const custom = { cake: "vanilla", coating: "raspberry", topping: "sprinkles" };
+  const radios = (key, list) => list.map(o => `<label><input type="radio" name="${key}" value="${o.id}"${custom[key] === o.id ? " checked" : ""}>${
+    key === "coating" ? `<span class="dot" style="background:${o.color}" title="${esc(o.name)}"></span><span class="sr">${esc(o.name)}</span>` : `<span class="chip">${esc(o.name)}</span>`}</label>`).join("");
+  $("opt-cake").innerHTML = radios("cake", SHOP.cakes);
+  $("opt-coating").innerHTML = radios("coating", SHOP.coatings);
+  $("opt-topping").innerHTML = radios("topping", SHOP.toppings);
+  const drawHero = () => {
+    $("stage").innerHTML = popSVG(custom, 250);
+    $("coat-name").textContent = find(SHOP.coatings, custom.coating).name;
+  };
+  function sparkle() {
+    if (calm || !Element.prototype.animate) return;
+    const stage = $("stage"), box = stage.getBoundingClientRect(), pop = stage.querySelector("svg").getBoundingClientRect();
+    const cx = pop.left - box.left + pop.width * .55, cy = pop.top - box.top + pop.height * .24;
+    for (let i = 0; i < 12; i++) {
+      const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      s.setAttribute("viewBox", "-10 -10 20 20"); s.setAttribute("class", "spark"); s.setAttribute("aria-hidden", "true");
+      s.innerHTML = '<path d="M0-10Q1-1 10 0 1 1 0 10-1 1-10 0-1-1 0-10Z"/>';
+      stage.append(s);
+      const a = i / 12 * Math.PI * 2, d0 = pop.height * .2, d1 = d0 + 50 + (i % 3) * 30;
+      const at = (d, k) => `translate(${cx + Math.cos(a) * d}px, ${cy + Math.sin(a) * d}px) scale(${k})`;
+      s.animate([{ transform: at(d0, .2), opacity: 1 }, { transform: at(d1, 1.1), opacity: 1, offset: .5 }, { transform: at(d1 + 15, 0), opacity: 0 }],
+        { duration: 750, easing: "ease-out" }).onfinish = () => s.remove();
+    }
+  }
+  $("builder").addEventListener("change", e => { custom[e.target.name] = e.target.value; drawHero(); sparkle(); });
+  $("builder").addEventListener("submit", e => {
+    e.preventDefault();
+    const c = find(SHOP.cakes, custom.cake).name, k = find(SHOP.coatings, custom.coating).name, t = find(SHOP.toppings, custom.topping);
+    add({ name: "Custom pop", detail: `${c} cake, ${k.toLowerCase()} coating, ${t.id === "none" ? "no topping" : t.name.toLowerCase()}`, price: SHOP.customPrice });
+  });
+  if (SHOP.customPrice != null) $("custom-price").textContent = money(SHOP.customPrice) + " a dozen";
+  drawHero();
+
+  /* ---------- Menu ---------- */
+  $("rail").innerHTML = SHOP.menu.map((m, i) => `<li><div class="stand">${popSVG(m, 90)}</div><div class="info"><h3>${esc(m.name)}</h3><p>${esc(m.text)}</p>${
+    m.price != null ? `<span class="price">${money(m.price)} a dozen</span>` : ""}<button class="add" type="button" data-i="${i}" aria-label="Add a dozen ${esc(m.name)}">Add a dozen</button></div></li>`).join("");
+  $("rail").addEventListener("click", e => {
+    const b = e.target.closest("[data-i]"); if (!b) return;
+    const m = SHOP.menu[b.dataset.i];
+    add({ name: m.name, detail: "", price: m.price });
+    b.textContent = "Added"; clearTimeout(b.t); b.t = setTimeout(() => b.textContent = "Add a dozen", 1400);
+  });
+
+  /* ---------- Order list ---------- */
+  let lines = [];
+  const dozens = () => lines.reduce((n, l) => n + l.qty, 0);
+  const dz = n => n + " dozen";
+  const priced = () => lines.length > 0 && lines.every(l => l.price != null);
+  const sum = () => lines.reduce((n, l) => n + l.price * l.qty, 0);
+  function add(item) {
+    const key = item.name + "|" + item.detail, had = lines.find(l => l.key === key);
+    had ? had.qty++ : lines.push({ ...item, key, qty: 1 });
+    drawLines();
+    $("live").textContent = `Added a dozen ${item.name}. ${dz(dozens())} in your order.`;
+  }
+  function drawLines() {
+    $("count").textContent = dozens() ? dz(dozens()) : "0";
+    $("empty").hidden = lines.length > 0;
+    $("lines").innerHTML = lines.map((l, i) => `<li><div><strong>${esc(l.name)}</strong><small>${[l.detail, l.price != null ? money(l.price) + " a dozen" : ""].filter(Boolean).map(esc).join("<br>")}</small></div>
+      <div class="qty"><button type="button" data-l="${i}" data-d="-1" aria-label="${l.qty === 1 ? "Remove" : "One dozen fewer"}: ${esc(l.name)}">&minus;</button><output aria-label="Dozens">${l.qty}</output><button type="button" data-l="${i}" data-d="1" aria-label="One dozen more: ${esc(l.name)}">+</button></div></li>`).join("");
+    $("total").hidden = !lines.length;
+    $("total").innerHTML = `<span>${dz(dozens())} (${dozens() * 12} pops)</span>` + (priced() ? `<span>Estimated ${money(sum())}</span>` : "");
+    if (lines.length && $("status").dataset.why === "empty") $("status").hidden = true;
+  }
+  $("lines").addEventListener("click", e => {
+    const b = e.target.closest("[data-l]"); if (!b) return;
+    const { l, d } = b.dataset, line = lines[l];
+    line.qty += +d;
+    if (line.qty < 1) lines.splice(l, 1);
+    drawLines();
+    const next = $("lines").querySelector(`[data-l="${l}"][data-d="${d}"]`) || $("lines").querySelector("button");
+    if (next) next.focus();
+    $("live").textContent = dozens() ? dz(dozens()) + " in your order." : "Your order is empty.";
+  });
+
+  /* ---------- Order form ---------- */
+  const form = $("order-form"), date = $("f-date");
+  const d = new Date(); d.setDate(d.getDate() + SHOP.noticeDays);
+  date.min = [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
+  if (!SHOP.offersDelivery) { $("method").hidden = true; $("step3").textContent = "Collect them on the day we've agreed."; }
+  const syncMethod = () => {
+    const on = form.elements.method.value === "Delivery";
+    $("address-field").hidden = !on; $("f-address").required = on;
+  };
+  form.addEventListener("change", syncMethod);
+
+  const say = (html, why = "") => { const s = $("status"); s.innerHTML = html; s.dataset.why = why; s.hidden = false; s.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" }); };
+  const orderText = () => lines.map(l => `${dz(l.qty)}: ${l.name}${l.detail ? ` (${l.detail})` : ""}`).join("\n");
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    $("status").hidden = true;
+    if (!lines.length) return say('Your order has no pops in it yet. <a href="#menu">Pick a flavor</a> or <a href="#top">design your own</a>, then send it.', "empty");
+    if (!SHOP.accessKey || SHOP.accessKey === "YOUR_ACCESS_KEY_HERE")
+      return say("Orders aren't switched on yet, so this wasn't sent. If this is your shop, add your Web3Forms key at the top of index.html.");
+
+    const f = Object.fromEntries(new FormData(form));
+    const niceDate = new Date(f.date + "T12:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+    const order = orderText(), total = priced() ? money(sum()) : "To be quoted";
+    const data = {
+      access_key: SHOP.accessKey,
+      subject: `Cake pop order: ${f.name}, ${dz(dozens())} for ${niceDate}`,
+      from_name: "Fairy Popmother website",
+      name: f.name, email: f.email, phone: f.phone || "Not given",
+      date_needed: niceDate,
+      pickup_or_delivery: f.method,
+      ...(f.method === "Delivery" && { delivery_address: f.address }),
+      order, estimated_total: total,
+      allergies: f.allergies || "None given",
+      notes: f.notes || "None",
+      ...(f.botcheck && { botcheck: true })
+    };
+    const btn = $("send"); btn.disabled = true; btn.textContent = "Sending order";
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data)
+      });
+      const out = await res.json();
+      if (!res.ok || !out.success) throw new Error(out.message || "Not sent");
+      $("done-text").textContent = `${order}\n\n${f.method} on ${niceDate}\n\nWe'll reply to ${f.email} to confirm. If you don't hear from us, check your spam folder.`;
+      $("order-grid").hidden = true; $("done").hidden = false; $("done").focus();
+      lines = []; drawLines(); form.reset(); syncMethod();
+    } catch (err) {
+      console.error("Order not sent:", err);
+      const body = `${order}\n\nName: ${f.name}\nPhone: ${data.phone}\nDate needed: ${niceDate}\n${f.method}${f.method === "Delivery" ? ": " + f.address : ""}\nAllergies: ${data.allergies}\nNotes: ${data.notes}`;
+      say("Your order wasn't sent. Check your connection and press Send order again; everything you typed is still here." + (SHOP.contactEmail
+        ? ` You can also <a href="mailto:${esc(SHOP.contactEmail)}?subject=${encodeURIComponent(data.subject)}&amp;body=${encodeURIComponent(body)}">email this order to us</a>.` : ""));
+    } finally { btn.disabled = false; btn.textContent = "Send order"; }
+  });
+  $("again").addEventListener("click", () => { $("done").hidden = true; $("order-grid").hidden = false; $("menu").scrollIntoView(); });
+
+  if (SHOP.contactEmail) { const a = $("foot-mail"); a.href = "mailto:" + SHOP.contactEmail; a.textContent = SHOP.contactEmail; a.hidden = false; }
+  drawLines();
+})();
+</script>
+</body>
+</html>
