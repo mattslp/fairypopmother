@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fairy Popmother | Handmade cake pops by the dozen</title>
-<meta name="description" content="Handmade cake pops for birthdays, weddings and ordinary Tuesdays. Design your own or pick a storybook flavor, then order by the dozen.">
+<meta name="description" content="Handmade cake pops for birthdays, weddings and ordinary Tuesdays. Design your own or pick a storybook specialty, then order by the dozen.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 16v15' stroke='%233B1438' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='12' r='11' fill='%23D11D66'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,57 +16,67 @@
    this block.
    ============================================================ */
 const SHOP = {
-  // 1. Get a free key at https://web3forms.com using the email address
-  //    where you want orders to arrive. Paste it between the quotes.
-  //    (It is safe for this key to be public.)
-  accessKey: "YOUR_ACCESS_KEY_HERE",
+  // 1. The email address where orders should arrive. Orders are sent
+  //    through FormSubmit (https://formsubmit.co), which is free.
+  //    After you confirm your address, they send you a random code.
+  //    Put that code here instead to keep your email off the page.
+  orderEmail: "",
 
-  // 2. Optional. Shown in the footer, and offered as a backup if the
-  //    form can't send. Leave "" to keep your address off the page.
+  // 2. Your logo. Upload the image next to this file, then put its
+  //    file name here, for example "logo.png". Leave "" for text.
+  logo: "logo.png",
+
+  // 3. Optional email address to show in the footer.
   contactEmail: "",
 
-  // 3. Prices are per dozen, in dollars. Use null to hide a price.
-  customPrice: 42,
-
   // 4. Fewest days' notice you need. Earlier dates can't be picked.
-  noticeDays: 5,
+  noticeDays: 7,
 
-  // 5. Set to false if you only do pickup.
-  offersDelivery: true,
-
-  // 6. The menu. cake / coating / topping must match an id further down.
-  //    drizzle is any color, or null for none.
-  menu: [
-    { name: "Glass Slipper",      text: "Vanilla cake in pale blue white chocolate, rolled in sugar pearls.", cake: "vanilla",   coating: "blue",      topping: "pearls",    drizzle: null,      price: 38 },
-    { name: "Pumpkin Coach",      text: "Pumpkin spice cake, orange coating and a white chocolate drizzle.",  cake: "pumpkin",   coating: "orange",    topping: "none",      drizzle: "#FFF6E3", price: 38 },
-    { name: "Stroke of Midnight", text: "Chocolate cake, dark chocolate and a scatter of gold stars.",        cake: "chocolate", coating: "dark",      topping: "stars",     drizzle: null,      price: 40 },
-    { name: "Rose Red",           text: "Red velvet cake under raspberry coating with a pink drizzle.",       cake: "velvet",    coating: "raspberry", topping: "none",      drizzle: "#FFC2DA", price: 40 },
-    { name: "Golden Goose",       text: "Lemon cake in butter-yellow coating with sugar pearls.",             cake: "lemon",     coating: "yellow",    topping: "pearls",    drizzle: null,      price: 38 },
-    { name: "Sugar Plum",         text: "Funfetti cake, lilac coating and far too many sprinkles.",           cake: "funfetti",  coating: "lilac",     topping: "sprinkles", drizzle: null,      price: 38 }
+  // 5. Your flavors. Prices are per dozen, in dollars.
+  //    inside / coating / topping only change the drawing.
+  //    These are the choices in the designer at the top of the page.
+  //    startsAs: the color it switches to when someone picks it.
+  //    ask: an extra question shown once the flavor is in the order.
+  flavors: [
+    { id: "vanilla",    name: "Vanilla Cake",     short: "Vanilla",      text: "Vanilla cake with vanilla icing.",            price: 25, inside: "#F3D798", coating: "white",     topping: "dots" },
+    { id: "chocolate",  name: "Chocolate Cake",   short: "Chocolate",    text: "Chocolate cake with chocolate icing.",        price: 25, inside: "#6B3A2A", coating: "chocolate", topping: "pearls" },
+    { id: "redvelvet",  name: "Red Velvet Cake",  short: "Red velvet",   text: "Red velvet cake with cream cheese icing.",    price: 25, inside: "#A62233", coating: "white",     topping: "none" },
+    { id: "strawberry", name: "Strawberry Cake",  short: "Strawberry",   text: "Strawberry cake with strawberry icing.",      price: 25, inside: "#FF8F97", coating: "chocolate", topping: "dots" },
+    { id: "lemon",      name: "Lemon Cake",       short: "Lemon",        text: "Lemon cake with lemon icing.",                price: 25, inside: "#F7E89A", coating: "yellow",    topping: "pearls" },
+    { id: "glutenfree", name: "Gluten Free Cake", short: "Gluten free",  text: "Chocolate or vanilla gluten free cake, with chocolate or vanilla icing.", price: 30, inside: "#EBCB92", coating: "white", topping: "sprinkles",
+      ask: { label: "Which cake and icing?", choices: ["Vanilla cake, vanilla icing", "Vanilla cake, chocolate icing", "Chocolate cake, chocolate icing", "Chocolate cake, vanilla icing"] } },
+    { id: "dough",      name: "Cookie Dough",     short: "Cookie dough", text: "Cookie dough dipped in chocolate.",           price: 30, inside: "dough",   coating: "chocolate", topping: "none", startsAs: "chocolate" },
+    { id: "custom",     name: "Custom Flavor",    short: "Custom",       text: "Custom cake with custom icing. Tell us what you're dreaming of.", price: 30, inside: "rainbow", coating: "pink", topping: "sprinkles",
+      ask: { label: "What cake and icing would you like?" } }
   ],
 
-  // Choices offered in the "design your own" pop at the top.
-  cakes: [
-    { id: "vanilla",   name: "Vanilla",       color: "#F3D798" },
-    { id: "chocolate", name: "Chocolate",     color: "#6B3A2A" },
-    { id: "velvet",    name: "Red velvet",    color: "#A62233" },
-    { id: "lemon",     name: "Lemon",         color: "#F7E27A" },
-    { id: "funfetti",  name: "Funfetti",      color: "#F8E4B8" },
-    { id: "pumpkin",   name: "Pumpkin spice", color: "#C9762F" }
+  // 6. Your storybook specialty flavors. coating is an id from the color
+  //    list below; drizzle is any color code, or null for none.
+  specials: [
+    { name: "Glass Slipper",      text: "Vanilla cake and icing, pale blue coating, white pearls.",             price: 25, inside: "#F3D798",  coating: "blue",      topping: "pearls",    drizzle: null },
+    { name: "Pumpkin Coach",      text: "Pumpkin spice cake, orange coating, white chocolate drizzle.",         price: 30, inside: "#C9762F",  coating: "orange",    topping: "none",      drizzle: "#FFF6E3" },
+    { name: "Stroke of Midnight", text: "Chocolate cake and icing, chocolate coating, gold stars.",             price: 25, inside: "#6B3A2A",  coating: "chocolate", topping: "stars",     drizzle: null },
+    { name: "Rose Red",           text: "Red velvet cake, cream cheese icing, hot pink coating, pink drizzle.", price: 25, inside: "#A62233",  coating: "pink",      topping: "none",      drizzle: "#FFC2DA" },
+    { name: "Golden Goose",       text: "Lemon cake and icing, yellow coating, white pearls.",                  price: 25, inside: "#F7E89A",  coating: "yellow",    topping: "pearls",    drizzle: null },
+    { name: "Sugar Plum",         text: "Funfetti cake, lilac coating and far too many sprinkles.",             price: 30, inside: "funfetti", coating: "lilac",     topping: "sprinkles", drizzle: null }
   ],
+
+  // Quick-pick colors and toppings in the designer. Customers can also
+  // choose any other color with the rainbow button.
   coatings: [
-    { id: "raspberry", name: "Raspberry",      color: "#D11D66" },
-    { id: "yellow",    name: "Butter yellow",  color: "#FFCF4D" },
-    { id: "blue",      name: "Pale blue",      color: "#A9DBEE" },
-    { id: "lilac",     name: "Lilac",          color: "#C08BDD" },
-    { id: "orange",    name: "Orange",         color: "#F28A2E" },
-    { id: "white",     name: "White",          color: "#FFF8EC" },
-    { id: "dark",      name: "Dark chocolate", color: "#43221C" }
+    { id: "pink",      name: "Hot pink",        color: "#D11D66" },
+    { id: "yellow",    name: "Yellow",          color: "#FFCF4D" },
+    { id: "blue",      name: "Pale blue",       color: "#A9DBEE" },
+    { id: "lilac",     name: "Lilac",           color: "#C08BDD" },
+    { id: "orange",    name: "Orange",          color: "#F28A2E" },
+    { id: "white",     name: "White",           color: "#FFF8EC" },
+    { id: "chocolate", name: "Chocolate brown", color: "#54291F" }
   ],
   toppings: [
     { id: "sprinkles", name: "Rainbow sprinkles" },
+    { id: "dots",      name: "Rainbow dots" },
+    { id: "pearls",    name: "White pearls" },
     { id: "stars",     name: "Gold stars" },
-    { id: "pearls",    name: "Sugar pearls" },
     { id: "none",      name: "Plain" }
   ]
 };
@@ -86,7 +96,7 @@ const SHOP = {
   --gutter: clamp(1.25rem, 5vw, 4.5rem);
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 body { margin: 0; font: 400 1.0625rem/1.55 var(--body); color: var(--plum); background: var(--icing); }
 h1, h2, h3, p, ul, ol, fieldset { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
@@ -104,14 +114,15 @@ button { cursor: pointer; }
 .btn:hover { background: var(--plum); }
 
 /* Header */
-.top { position: sticky; top: 0; z-index: 10; background: var(--periwinkle); }
-.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.25rem; }
+.top { position: sticky; top: 0; z-index: 10; background: var(--plum); color: #fff; }
+.top :focus-visible { outline-color: #fff; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 6rem; }
 .brand { font: 700 clamp(1.6rem, 5vw, 2rem)/1 var(--display); text-decoration: none; }
 .top nav { display: flex; align-items: center; gap: 1.75rem; }
 .top nav a { font-weight: 500; text-underline-offset: .3em; }
 .top nav a:not(:hover) { text-decoration: none; }
 .top nav .basket::first-letter { text-transform: uppercase; }
-.top nav .basket { display: inline-block; background: var(--plum); color: #fff; border-radius: 99px; padding: .55rem 1.1rem; white-space: nowrap; }
+.top nav .basket { display: inline-block; background: var(--butter); color: var(--plum); border-radius: 99px; padding: .55rem 1.1rem; white-space: nowrap; }
 
 /* Hero: the pop you dress */
 .hero { background: var(--periwinkle); overflow: hidden; }
@@ -137,12 +148,12 @@ legend span { font-weight: 400; }
 .builder .go { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: .3rem; }
 
 /* Menu: pops standing in a display rail */
-.menu { padding-block: clamp(4rem, 8vw, 6.5rem); }
+.menu { background: #EDEFFF; padding-block: clamp(4rem, 8vw, 6.5rem); }
 .menu .intro { max-width: 36rem; margin-top: 1rem; }
 .rail { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: 2.5rem; row-gap: 3rem; }
 .rail li { display: flex; flex-direction: column; }
 .rail .stand { display: flex; justify-content: center; border-bottom: 1.1rem solid var(--plum); }
-.rail svg.pop { width: min(82%, 9.5rem); height: auto; display: block; }
+.rail svg.pop { width: min(82%, 11rem); height: auto; display: block; }
 .rail .stick { fill: #DCCFE2; }
 .rail .info { display: flex; flex-direction: column; flex: 1; align-items: flex-start; padding: 1.1rem 1rem 0 0; }
 .rail h3 { font-size: 1.75rem; }
@@ -156,7 +167,7 @@ legend span { font-weight: 400; }
 .order .wrap > p { max-width: 38rem; margin-top: 1rem; }
 .order-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 4.5rem); margin-top: 2.5rem; align-items: start; }
 .order h3 { font-size: 2.1rem; margin-bottom: 1rem; }
-.list { position: sticky; top: 6rem; }
+.list { position: sticky; top: 7rem; }
 .lines li { display: grid; grid-template-columns: 1fr auto; gap: .4rem 1rem; align-items: center; padding: .9rem 0; border-top: 2px solid var(--plum); }
 .lines small { display: block; font-size: .93rem; }
 .qty { display: flex; align-items: center; gap: .3rem; }
@@ -173,9 +184,20 @@ legend span { font-weight: 400; }
 .field textarea { min-height: 6.5rem; resize: vertical; display: block; }
 .order .opts .chip { background: #FFF0BF; border: 2px solid var(--plum); padding: .55rem 1.2rem; }
 .order .opts input:checked + .chip { background: var(--plum); }
+.hint { font-size: .95rem; margin-top: .5rem; }
+.builder .hint { margin-top: -.4rem; max-width: 33rem; }
+.field input[type=file] { padding: .6rem; }
+.field input[type=file]::file-selector-button { font: inherit; font-weight: 700; color: #fff; background: var(--plum); border: 0; border-radius: 99px; padding: .4rem 1rem; margin-right: .8rem; cursor: pointer; }
+.lines .ask { grid-column: 1 / -1; }
+.lines .ask label { display: block; font-size: .95rem; font-weight: 700; margin-bottom: .3rem; }
+.lines .ask select, .lines .ask input { width: 100%; min-height: 2.9rem; padding: .5rem .8rem; border: 2px solid var(--plum); border-radius: .5rem; background: #fff; }
+.brand img { display: block; height: 5rem; width: auto; }
+footer .brand img { height: auto; width: min(20rem, 70vw); }
+.dot.any { background: conic-gradient(#F2566B, #FFCF4D, #5DB075, #4FA3D9, #A56BE0, #F2566B); }
+.dot.any.on { box-shadow: 0 0 0 3px var(--plum); }
 .trap { position: absolute; left: -9999px; }
 .status { padding: 1rem 1.15rem; background: #fff; border-radius: .5rem; border: 2px solid var(--raspberry); }
-.done { background: #fff; padding: clamp(1.75rem, 4vw, 3rem); border-radius: .5rem; }
+.done { outline: 0; margin-top: 2.5rem; background: #fff; padding: clamp(1.75rem, 4vw, 3rem); border-radius: .5rem; }
 .done h3 { font-size: clamp(2.4rem, 5vw, 3.5rem); }
 .done pre { font: inherit; white-space: pre-wrap; margin: 1rem 0 1.5rem; }
 [hidden] { display: none !important; }
@@ -203,6 +225,8 @@ footer :focus-visible { outline-color: #fff; }
   .builder .dot { border-color: #DDE1FF; }
   .brand { white-space: nowrap; }
   .top .brand { font-size: 1.5rem; }
+  .top .wrap { min-height: 5rem; }
+  .top .brand img { height: 4.2rem; }
   .basket .long { display: none; }
   .rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .order-grid, .steps ol { grid-template-columns: minmax(0, 1fr); }
@@ -218,7 +242,7 @@ footer :focus-visible { outline-color: #fff; }
   <div class="wrap">
     <a class="brand" href="#top">Fairy Popmother</a>
     <nav aria-label="Main">
-      <a href="#menu">Flavors</a>
+      <a href="#menu">Specialty flavors</a>
       <a href="#how">How it works</a>
       <a class="basket" href="#order"><span class="long">Your </span>order: <span id="count">0</span></a>
     </nav>
@@ -234,18 +258,19 @@ footer :focus-visible { outline-color: #fff; }
       </div>
       <div class="stage" id="stage"></div>
       <form class="builder" id="builder">
-        <fieldset><legend>Cake inside</legend><div class="opts" id="opt-cake"></div></fieldset>
-        <fieldset><legend>Coating: <span id="coat-name"></span></legend><div class="opts" id="opt-coating"></div></fieldset>
+        <fieldset><legend>Flavor: <span id="flavor-text"></span></legend><div class="opts" id="opt-cake"></div></fieldset>
+        <fieldset><legend>Color: <span id="coat-name"></span></legend><div class="opts" id="opt-coating"></div></fieldset>
         <fieldset><legend>Topping</legend><div class="opts" id="opt-topping"></div></fieldset>
         <div class="go"><button class="btn" type="submit">Add a dozen of these</button><span id="custom-price"></span></div>
+        <p class="hint">The coating is dyed white chocolate, so it can be any color you like. We'll confirm your design with you before we bake.</p>
       </form>
     </div>
   </section>
 
   <section class="menu" id="menu">
     <div class="wrap">
-      <h2>Pops from the storybook</h2>
-      <p class="intro">Six flavors we've already dreamed up for you. All sold by the dozen, and you can mix as many as you like in one order.</p>
+      <h2>Storybook specialty flavors</h2>
+      <p class="intro">Can't decide? These come already dressed. Like everything we make, they're sold by the dozen, and you can mix as many as you like in one order.</p>
       <ul class="rail" id="rail"></ul>
     </div>
   </section>
@@ -254,9 +279,9 @@ footer :focus-visible { outline-color: #fff; }
     <div class="wrap">
       <h2>How ordering works</h2>
       <ol>
-        <li><h3>Send your order</h3><p>Pick your pops, choose a date and tell us anything we should know. You don't pay anything yet.</p></li>
-        <li><h3>We write back</h3><p>We'll email you to confirm the date and final price, and to arrange payment.</p></li>
-        <li><h3>Pops appear</h3><p id="step3">Collect them, or have them delivered, on the day we've agreed.</p></li>
+        <li><h3>Send your order</h3><p>Pick your cake pops, choose a date and tell us your colors or theme. You don't pay anything yet.</p></li>
+        <li><h3>We get in touch</h3><p>By phone, text or email, whichever you prefer, to confirm the design, the final price and how you'll pay.</p></li>
+        <li><h3>Pops appear</h3><p>Your cake pops are ready for the date we've agreed, wrapped or boxed the way you asked.</p></li>
       </ol>
     </div>
   </section>
@@ -264,13 +289,13 @@ footer :focus-visible { outline-color: #fff; }
   <section class="order" id="order">
     <div class="wrap">
       <h2>Place your order</h2>
-      <p>This sends us a request, and nothing is charged. Your order is confirmed once we've emailed you back.</p>
+      <p>This sends us a request, and nothing is charged. Your order is confirmed once we've been in touch.</p>
       <noscript><p><strong>The order form needs JavaScript. Please turn it on in your browser and reload.</strong></p></noscript>
 
       <div class="order-grid" id="order-grid">
         <div class="list">
           <h3>Your pops</h3>
-          <p class="empty" id="empty">Nothing here yet. <a href="#menu">Pick a flavor</a> or <a href="#top">design your own</a>.</p>
+          <p class="empty" id="empty">Nothing here yet. <a href="#menu">Pick a specialty flavor</a> or <a href="#top">design your own</a>.</p>
           <ul class="lines" id="lines"></ul>
           <p class="total" id="total" hidden></p>
         </div>
@@ -278,28 +303,40 @@ footer :focus-visible { outline-color: #fff; }
         <form id="order-form">
           <h3>Your details</h3>
           <div class="fields">
-            <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
-            <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-            <div class="field"><label for="f-phone">Phone <span>(optional)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
-            <div class="field"><label for="f-date">Date you need them</label><input id="f-date" name="date" type="date" required></div>
-            <fieldset class="full" id="method"><legend>How will you get them?</legend>
+            <div class="field full"><label for="f-date">Date the order is needed</label><input id="f-date" type="date" required aria-describedby="date-hint"><p class="hint" id="date-hint"></p></div>
+            <div class="field full"><label for="f-theme">Color/theme request</label><textarea id="f-theme" required></textarea></div>
+            <div class="field full"><label for="f-files">Upload pictures or design ideas <span>(optional)</span></label>
+              <input id="f-files" type="file" accept="image/png,image/jpeg" multiple aria-describedby="files-hint">
+              <p class="hint" id="files-hint">Up to 3 JPG or PNG pictures, 10 MB in total.</p></div>
+            <fieldset class="full" id="packaging"><legend>How do you want them packaged? <span>(pick any)</span></legend>
               <div class="opts">
-                <label><input type="radio" name="method" value="Pickup" checked><span class="chip">Pickup</span></label>
-                <label><input type="radio" name="method" value="Delivery"><span class="chip">Delivery</span></label>
+                <label><input type="checkbox" value="Individually wrapped"><span class="chip">Individually wrapped</span></label>
+                <label><input type="checkbox" value="Unwrapped in box"><span class="chip">Unwrapped in box</span></label>
               </div>
             </fieldset>
-            <div class="field full" id="address-field" hidden><label for="f-address">Delivery address</label><input id="f-address" name="address" autocomplete="street-address"></div>
-            <div class="field full"><label for="f-allergies">Allergies we should know about <span>(optional)</span></label><input id="f-allergies" name="allergies"></div>
-            <div class="field full"><label for="f-notes">Notes <span>(optional)</span></label><textarea id="f-notes" name="notes" placeholder="Party theme, colors to match, anything else"></textarea></div>
-            <label class="trap" aria-hidden="true">Leave this unticked <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
+            <div class="field"><label for="f-first">First name</label><input id="f-first" autocomplete="given-name" required></div>
+            <div class="field"><label for="f-last">Last name</label><input id="f-last" autocomplete="family-name" required></div>
+            <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="f-phone">Phone number</label><input id="f-phone" type="tel" autocomplete="tel" required></div>
+            <fieldset class="full" id="contact"><legend>Preferred method of contact <span>(pick any)</span></legend>
+              <div class="opts">
+                <label><input type="checkbox" value="Phone"><span class="chip">Phone</span></label>
+                <label><input type="checkbox" value="Text"><span class="chip">Text</span></label>
+                <label><input type="checkbox" value="Email"><span class="chip">Email</span></label>
+              </div>
+            </fieldset>
+            <div class="field full"><label for="f-place">Location <span>(town/city and zip code)</span></label><input id="f-place" required></div>
+            <div class="field full"><label for="f-notes">Allergies or anything else <span>(optional)</span></label><textarea id="f-notes"></textarea></div>
+            <label class="trap" aria-hidden="true">Leave this empty <input id="f-trap" tabindex="-1" autocomplete="off"></label>
             <div class="status full" id="status" role="alert" hidden></div>
-            <div class="full"><button class="btn" id="send" type="submit">Send order</button></div>
+            <div class="full"><button class="btn" id="send" type="submit">Send order</button>
+              <p class="hint">You may be asked to tick a quick "I'm not a robot" box next.</p></div>
           </div>
         </form>
       </div>
 
       <div class="done" id="done" tabindex="-1" hidden>
-        <h3>Your order is on its way to us</h3>
+        <h3>We've got your order</h3>
         <pre id="done-text"></pre>
         <button class="btn" id="again" type="button">Start another order</button>
       </div>
@@ -335,16 +372,18 @@ footer :focus-visible { outline-color: #fff; }
     const candy = ["#fff", "#FFD968", "#7FD6C2", "#FF8FB8", "#8FA0FF"];
     if (id === "sprinkles") return scatter(48, 88).map(([x, y, r], i) =>
       `<rect x="-7" y="-2.3" width="14" height="4.6" rx="2.3" fill="${candy[i % 5]}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r})"/>`).join("");
+    if (id === "dots") return scatter(75, 92).map(([x, y], i) =>
+      `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.2" fill="${["#E5267A", "#F7B500", "#2E9E6B", "#3E7BE0", "#F2702E", "#8B4FD0"][(i * 5 + (i >> 2)) % 6]}"/>`).join("");
     if (id === "stars") return scatter(20, 86).map(([x, y, r], i) =>
       `<path d="${STAR}" fill="#FFC933" stroke="#B87A00" stroke-width=".8" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r}) scale(${i % 3 ? .85 : 1.2})"/>`).join("");
     if (id === "pearls") return scatter(60, 90).map(([x, y], i) =>
       `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i % 3 ? 3.4 : 4.8}" fill="#fff" stroke="#3B1438" stroke-opacity=".22"/>`).join("");
     return "";
   }
-  function popSVG({ cake, coating, topping, drizzle }, stick = 210) {
-    const k = "p" + (++uid), cakeC = find(SHOP.cakes, cake), coatC = find(SHOP.coatings, coating).color;
+  function popSVG({ inside, coating, topping, drizzle }, stick = 210) {
+    const k = "p" + (++uid), coatC = coating[0] === "#" ? coating : find(SHOP.coatings, coating).color;
     const crumbs = scatter(70, 95).filter(([x, y]) => x > 110 && y < 110).map(([x, y], i) =>
-      `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${2 + i % 3}" fill="${cakeC.id === "funfetti" ? ["#D11D66", "#4FA3D9", "#5DB075", "#F28A2E"][i % 4] : "#000"}" opacity="${cakeC.id === "funfetti" ? .9 : .13}"/>`).join("");
+      `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${2 + i % 3}" fill="${inside === "dough" ? "#43221C" : inside === "funfetti" ? ["#D11D66", "#4FA3D9", "#5DB075", "#F28A2E"][i % 4] : "#000"}" opacity="${inside === "dough" ? (i % 3 ? 0 : .95) : inside === "funfetti" ? .9 : .13}"/>`).join("");
     return `<svg class="pop" viewBox="0 0 220 ${200 + stick}" aria-hidden="true" focusable="false">
       <defs>
         <mask id="${k}a"><rect width="220" height="230" fill="#fff"/><g fill="#000"><circle cx="196" cy="34" r="33"/><circle cx="157" cy="7" r="19"/><circle cx="213" cy="74" r="19"/></g></mask>
@@ -353,7 +392,8 @@ footer :focus-visible { outline-color: #fff; }
       </defs>
       <rect class="stick" x="103" y="190" width="14" height="${stick + 20}" fill="#fff"/><rect x="112" y="190" width="5" height="${stick + 20}" fill="#3B1438" opacity=".16"/>
       <g mask="url(#${k}a)">
-        <circle cx="110" cy="110" r="97" fill="${cakeC.color}"/>${crumbs}
+        <circle cx="110" cy="110" r="97" fill="${inside === "dough" ? "#E8C48D" : inside === "rainbow" ? "#F2566B" : inside === "funfetti" ? "#F8E4B8" : esc(inside)}"/>${
+          inside === "rainbow" ? ["#FF9F45", "#FFE066", "#7ED3A2", "#8FB4F5", "#B79AE8"].map((c, i) => `<rect x="110" y="${30 + i * 15}" width="100" height="${100 - i * 15}" fill="${c}"/>`).join("") : ""}${crumbs}
         <g mask="url(#${k}b)">
           <path d="M92 200q4 16 18 16t18-16Z" fill="${coatC}"/>
           <circle cx="110" cy="110" r="100" fill="${coatC}"/>
@@ -368,15 +408,37 @@ footer :focus-visible { outline-color: #fff; }
   }
 
   /* ---------- Design your own ---------- */
-  const custom = { cake: "vanilla", coating: "raspberry", topping: "sprinkles" };
+  const custom = { flavor: "vanilla", coating: "pink", topping: "sprinkles" };
+  const flavor = () => find(SHOP.flavors, custom.flavor);
   const radios = (key, list) => list.map(o => `<label><input type="radio" name="${key}" value="${o.id}"${custom[key] === o.id ? " checked" : ""}>${
     key === "coating" ? `<span class="dot" style="background:${o.color}" title="${esc(o.name)}"></span><span class="sr">${esc(o.name)}</span>` : `<span class="chip">${esc(o.name)}</span>`}</label>`).join("");
-  $("opt-cake").innerHTML = radios("cake", SHOP.cakes);
-  $("opt-coating").innerHTML = radios("coating", SHOP.coatings);
+  $("opt-cake").innerHTML = radios("flavor", SHOP.flavors.map(f => ({ id: f.id, name: f.short || f.name })));
+  $("opt-coating").innerHTML = radios("coating", SHOP.coatings) +
+    '<label><input type="color" id="any-color" value="#2FB7A3"><span class="dot any" title="Any other color"></span><span class="sr">Any other color</span></label>';
+  // Plain words for a picked color, so the order email is easy to read
+  function colorName(hex) {
+    const [R, G, B] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255), hi = Math.max(R, G, B), lo = Math.min(R, G, B), c = hi - lo, L = (hi + lo) / 2;
+    const code = ` (${hex.toUpperCase()})`;
+    if (c < .08) return (L > .92 ? "White" : L < .15 ? "Black" : L > .6 ? "Light gray" : L > .35 ? "Gray" : "Dark gray") + code;
+    const h = (60 * (hi === R ? (G - B) / c : hi === G ? (B - R) / c + 2 : (R - G) / c + 4) + 360) % 360;
+    let n = [[15, "red"], [42, "orange"], [68, "yellow"], [160, "green"], [195, "teal"], [250, "blue"], [290, "purple"], [345, "pink"], [361, "red"]].find(x => h < x[0])[1];
+    if (n === "red" && L > .65) n = "pink";
+    if (n === "orange" && L < .4) n = "brown";
+    n = (L > .75 ? "light " : L < .3 && n !== "brown" ? "dark " : "") + n;
+    return n[0].toUpperCase() + n.slice(1) + code;
+  }
+  const coatName = () => custom.coating[0] === "#" ? colorName(custom.coating) : find(SHOP.coatings, custom.coating).name;
+  function syncColor() {
+    const any = custom.coating[0] === "#";
+    document.querySelectorAll("#opt-coating input[type=radio]").forEach(x => x.checked = x.value === custom.coating);
+    const dot = document.querySelector(".dot.any"); dot.classList.toggle("on", any); dot.style.background = any ? custom.coating : "";
+  }
   $("opt-topping").innerHTML = radios("topping", SHOP.toppings);
   const drawHero = () => {
-    $("stage").innerHTML = popSVG(custom, 250);
-    $("coat-name").textContent = find(SHOP.coatings, custom.coating).name;
+    $("stage").innerHTML = popSVG({ ...custom, inside: flavor().inside }, 250);
+    $("coat-name").textContent = coatName();
+    $("flavor-text").textContent = flavor().text;
+    $("custom-price").textContent = money(flavor().price) + " a dozen";
   };
   function sparkle() {
     if (calm || !Element.prototype.animate) return;
@@ -393,46 +455,62 @@ footer :focus-visible { outline-color: #fff; }
         { duration: 750, easing: "ease-out" }).onfinish = () => s.remove();
     }
   }
-  $("builder").addEventListener("change", e => { custom[e.target.name] = e.target.value; drawHero(); sparkle(); });
+  const pickAny = () => { custom.coating = $("any-color").value; syncColor(); drawHero(); };
+  $("any-color").addEventListener("click", pickAny);
+  $("any-color").addEventListener("input", pickAny);
+  $("builder").addEventListener("change", e => {
+    if (e.target.name) custom[e.target.name] = e.target.value;
+    if (e.target.name === "flavor" && flavor().startsAs) custom.coating = flavor().startsAs;
+    syncColor(); drawHero(); sparkle();
+  });
   $("builder").addEventListener("submit", e => {
     e.preventDefault();
-    const c = find(SHOP.cakes, custom.cake).name, k = find(SHOP.coatings, custom.coating).name, t = find(SHOP.toppings, custom.topping);
-    add({ name: "Custom pop", detail: `${c} cake, ${k.toLowerCase()} coating, ${t.id === "none" ? "no topping" : t.name.toLowerCase()}`, price: SHOP.customPrice });
+    const k = coatName(), t = find(SHOP.toppings, custom.topping), f = flavor();
+    add({ name: f.name, detail: `${k} coating, ${t.id === "none" ? "no topping" : t.name.toLowerCase()}`, price: f.price, ask: f.ask });
   });
-  if (SHOP.customPrice != null) $("custom-price").textContent = money(SHOP.customPrice) + " a dozen";
   drawHero();
 
   /* ---------- Menu ---------- */
-  $("rail").innerHTML = SHOP.menu.map((m, i) => `<li><div class="stand">${popSVG(m, 90)}</div><div class="info"><h3>${esc(m.name)}</h3><p>${esc(m.text)}</p>${
-    m.price != null ? `<span class="price">${money(m.price)} a dozen</span>` : ""}<button class="add" type="button" data-i="${i}" aria-label="Add a dozen ${esc(m.name)}">Add a dozen</button></div></li>`).join("");
+  $("rail").innerHTML = SHOP.specials.map((m, i) => `<li><div class="stand">${popSVG(m, 90)}</div><div class="info"><h3>${esc(m.name)}</h3><p>${esc(m.text)}</p><span class="price">${money(m.price)} a dozen</span><button class="add" type="button" data-i="${i}" aria-label="Add a dozen ${esc(m.name)}">Add a dozen</button></div></li>`).join("");
   $("rail").addEventListener("click", e => {
     const b = e.target.closest("[data-i]"); if (!b) return;
-    const m = SHOP.menu[b.dataset.i];
-    add({ name: m.name, detail: "", price: m.price });
+    const m = SHOP.specials[b.dataset.i];
+    add({ name: m.name, detail: m.text.replace(/\.$/, ""), price: m.price });
     b.textContent = "Added"; clearTimeout(b.t); b.t = setTimeout(() => b.textContent = "Add a dozen", 1400);
   });
 
   /* ---------- Order list ---------- */
-  let lines = [];
+  const store = {
+    get(k) { try { return JSON.parse(sessionStorage.getItem(k)); } catch { return null; } },
+    set(k, v) { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, JSON.stringify(v)); } catch {} }
+  };
+  let lines = store.get("fp-lines") || [];
   const dozens = () => lines.reduce((n, l) => n + l.qty, 0);
   const dz = n => n + " dozen";
-  const priced = () => lines.length > 0 && lines.every(l => l.price != null);
   const sum = () => lines.reduce((n, l) => n + l.price * l.qty, 0);
   function add(item) {
-    const key = item.name + "|" + item.detail, had = lines.find(l => l.key === key);
-    had ? had.qty++ : lines.push({ ...item, key, qty: 1 });
+    const key = item.name + "|" + item.detail, had = lines.find(l => l.key === key && !l.answer);
+    had ? had.qty++ : lines.push({ ...item, key, qty: 1, answer: "" });
     drawLines();
     $("live").textContent = `Added a dozen ${item.name}. ${dz(dozens())} in your order.`;
   }
+  // These belong to the order form, so it won't send until they're answered
+  const askHTML = (l, i) => `<div class="ask"><label for="ask-${i}">${esc(l.ask.label)}</label>${l.ask.choices
+    ? `<select id="ask-${i}" data-ask="${i}" form="order-form" required><option value="">Choose one</option>${l.ask.choices.map(c => `<option${c === l.answer ? " selected" : ""}>${esc(c)}</option>`).join("")}</select>`
+    : `<input id="ask-${i}" data-ask="${i}" form="order-form" required value="${esc(l.answer)}">`}</div>`;
   function drawLines() {
+    store.set("fp-lines", lines);
     $("count").textContent = dozens() ? dz(dozens()) : "0";
     $("empty").hidden = lines.length > 0;
-    $("lines").innerHTML = lines.map((l, i) => `<li><div><strong>${esc(l.name)}</strong><small>${[l.detail, l.price != null ? money(l.price) + " a dozen" : ""].filter(Boolean).map(esc).join("<br>")}</small></div>
-      <div class="qty"><button type="button" data-l="${i}" data-d="-1" aria-label="${l.qty === 1 ? "Remove" : "One dozen fewer"}: ${esc(l.name)}">&minus;</button><output aria-label="Dozens">${l.qty}</output><button type="button" data-l="${i}" data-d="1" aria-label="One dozen more: ${esc(l.name)}">+</button></div></li>`).join("");
+    $("lines").innerHTML = lines.map((l, i) => `<li><div><strong>${esc(l.name)}</strong><small>${[l.detail, money(l.price) + " a dozen"].filter(Boolean).map(esc).join("<br>")}</small></div>
+      <div class="qty"><button type="button" data-l="${i}" data-d="-1" aria-label="${l.qty === 1 ? "Remove" : "One dozen fewer"}: ${esc(l.name)}">&minus;</button><output aria-label="Dozens">${l.qty}</output><button type="button" data-l="${i}" data-d="1" aria-label="One dozen more: ${esc(l.name)}">+</button></div>${l.ask ? askHTML(l, i) : ""}</li>`).join("");
     $("total").hidden = !lines.length;
-    $("total").innerHTML = `<span>${dz(dozens())} (${dozens() * 12} pops)</span>` + (priced() ? `<span>Estimated ${money(sum())}</span>` : "");
+    $("total").innerHTML = `<span>${dz(dozens())} (${dozens() * 12} pops)</span>` + `<span>Total ${money(sum())}</span>`;
     if (lines.length && $("status").dataset.why === "empty") $("status").hidden = true;
   }
+  $("lines").addEventListener("input", e => {
+    if (e.target.dataset.ask) { lines[e.target.dataset.ask].answer = e.target.value; store.set("fp-lines", lines); }
+  });
   $("lines").addEventListener("click", e => {
     const b = e.target.closest("[data-l]"); if (!b) return;
     const { l, d } = b.dataset, line = lines[l];
@@ -448,58 +526,78 @@ footer :focus-visible { outline-color: #fff; }
   const form = $("order-form"), date = $("f-date");
   const d = new Date(); d.setDate(d.getDate() + SHOP.noticeDays);
   date.min = [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
-  if (!SHOP.offersDelivery) { $("method").hidden = true; $("step3").textContent = "Collect them on the day we've agreed."; }
-  const syncMethod = () => {
-    const on = form.elements.method.value === "Delivery";
-    $("address-field").hidden = !on; $("f-address").required = on;
-  };
-  form.addEventListener("change", syncMethod);
+
+  const n = SHOP.noticeDays;
+  $("date-hint").textContent = n === 7 ? "We need at least a week's notice." : n > 0 ? `We need at least ${n} day${n > 1 ? "s" : ""}' notice.` : "";
 
   const say = (html, why = "") => { const s = $("status"); s.innerHTML = html; s.dataset.why = why; s.hidden = false; s.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" }); };
-  const orderText = () => lines.map(l => `${dz(l.qty)}: ${l.name}${l.detail ? ` (${l.detail})` : ""}`).join("\n");
+  const orderText = () => lines.map(l => { const d = [l.answer.trim(), l.detail].filter(Boolean).join("; "); return `${dz(l.qty)} ${l.name}${d ? ` (${d})` : ""}`; }).join("\n");
 
-  form.addEventListener("submit", async e => {
+  // "Pick at least one" for the two tick-box questions
+  const ticked = id => [...$(id).querySelectorAll("input:checked")].map(x => x.value).join(", ");
+  const needOne = id => $(id).querySelector("input").setCustomValidity(ticked(id) ? "" : "Please pick at least one.");
+  ["packaging", "contact"].forEach(id => { needOne(id); $(id).addEventListener("change", () => needOne(id)); });
+
+  const files = $("f-files");
+  const fileProblem = () => {
+    const f = [...files.files];
+    if (f.length > 3) return "Please choose 3 pictures or fewer.";
+    if (f.some(x => !/^image\/(png|jpeg)$/.test(x.type))) return "Pictures need to be JPG or PNG files.";
+    if (f.reduce((n, x) => n + x.size, 0) > 9.5 * 1024 * 1024) return "Those pictures add up to more than 10 MB. Please choose fewer or smaller ones.";
+    return "";
+  };
+  files.addEventListener("change", () => { files.setCustomValidity(fileProblem()); if (fileProblem()) files.reportValidity(); });
+
+  form.addEventListener("submit", e => {
     e.preventDefault();
     $("status").hidden = true;
-    if (!lines.length) return say('Your order has no pops in it yet. <a href="#menu">Pick a flavor</a> or <a href="#top">design your own</a>, then send it.', "empty");
-    if (!SHOP.accessKey || SHOP.accessKey === "YOUR_ACCESS_KEY_HERE")
-      return say("Orders aren't switched on yet, so this wasn't sent. If this is your shop, add your Web3Forms key at the top of index.html.");
+    if (!lines.length) return say('Your order has no pops in it yet. <a href="#menu">Pick a specialty flavor</a> or <a href="#top">design your own</a>, then send it.', "empty");
+    if (!SHOP.orderEmail) return say("Orders aren't switched on yet, so this wasn't sent. If this is your shop, add your order email at the top of index.html.");
 
-    const f = Object.fromEntries(new FormData(form));
-    const niceDate = new Date(f.date + "T12:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
-    const order = orderText(), total = priced() ? money(sum()) : "To be quoted";
+    const v = id => $(id).value.trim();
+    const niceDate = new Date(date.value + "T12:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+    const name = v("f-first") + " " + v("f-last"), order = orderText();
+    const back = new URL(location.href); back.search = "?sent=1"; back.hash = "";
+
+    // FormSubmit emails these in this order
     const data = {
-      access_key: SHOP.accessKey,
-      subject: `Cake pop order: ${f.name}, ${dz(dozens())} for ${niceDate}`,
-      from_name: "Fairy Popmother website",
-      name: f.name, email: f.email, phone: f.phone || "Not given",
-      date_needed: niceDate,
-      pickup_or_delivery: f.method,
-      ...(f.method === "Delivery" && { delivery_address: f.address }),
-      order, estimated_total: total,
-      allergies: f.allergies || "None given",
-      notes: f.notes || "None",
-      ...(f.botcheck && { botcheck: true })
+      _subject: `Cake pop order: ${name}, ${dz(dozens())} for ${niceDate}`,
+      _template: "table", _next: back.href, _honey: $("f-trap").value,
+      order, total: money(sum()), date_needed: niceDate, color_or_theme: v("f-theme"), packaging: ticked("packaging"),
+      name, email: v("f-email"), phone: v("f-phone"), contact_by: ticked("contact"), location: v("f-place"),
+      allergies_or_notes: v("f-notes") || "None"
     };
-    const btn = $("send"); btn.disabled = true; btn.textContent = "Sending order";
-    try {
-      const res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data)
-      });
-      const out = await res.json();
-      if (!res.ok || !out.success) throw new Error(out.message || "Not sent");
-      $("done-text").textContent = `${order}\n\n${f.method} on ${niceDate}\n\nWe'll reply to ${f.email} to confirm. If you don't hear from us, check your spam folder.`;
-      $("order-grid").hidden = true; $("done").hidden = false; $("done").focus();
-      lines = []; drawLines(); form.reset(); syncMethod();
-    } catch (err) {
-      console.error("Order not sent:", err);
-      const body = `${order}\n\nName: ${f.name}\nPhone: ${data.phone}\nDate needed: ${niceDate}\n${f.method}${f.method === "Delivery" ? ": " + f.address : ""}\nAllergies: ${data.allergies}\nNotes: ${data.notes}`;
-      say("Your order wasn't sent. Check your connection and press Send order again; everything you typed is still here." + (SHOP.contactEmail
-        ? ` You can also <a href="mailto:${esc(SHOP.contactEmail)}?subject=${encodeURIComponent(data.subject)}&amp;body=${encodeURIComponent(body)}">email this order to us</a>.` : ""));
-    } finally { btn.disabled = false; btn.textContent = "Send order"; }
+    const post = document.createElement("form");
+    post.method = "POST"; post.enctype = "multipart/form-data"; post.hidden = true;
+    post.action = "https://formsubmit.co/" + encodeURIComponent(SHOP.orderEmail).replace("%40", "@");
+    const put = (type, key) => { const i = document.createElement(type); i.name = key; post.append(i); return i; };
+    for (const [key, val] of Object.entries(data)) put("textarea", key).value = val;
+    [...files.files].forEach((file, n) => {
+      const box = new DataTransfer(); box.items.add(file);
+      const i = put("input", n ? "attachment" + (n + 1) : "attachment"); i.type = "file"; i.files = box.files;
+    });
+    store.set("fp-sent", `${order}\nTotal ${money(sum())}\n\nNeeded ${niceDate}\n\nWe'll be in touch by ${ticked("contact").toLowerCase().replace(/, ([^,]*)$/, " or $1")} to confirm.`);
+    $("send").disabled = true; $("send").textContent = "Sending order";
+    document.body.append(post); post.submit(); post.remove();
   });
+  // If someone comes back with the Back button, let them send again
+  addEventListener("pageshow", () => { $("send").disabled = false; $("send").textContent = "Send order"; ["packaging", "contact"].forEach(needOne); });
+
+  // FormSubmit sends people back here once the order has gone
+  if (new URLSearchParams(location.search).has("sent")) {
+    $("done-text").textContent = store.get("fp-sent") || "Thank you! We'll be in touch to confirm.";
+    store.set("fp-sent", null); lines = [];
+    $("order-grid").hidden = true; $("done").hidden = false;
+    history.replaceState(null, "", location.pathname);
+    addEventListener("load", () => { $("order").scrollIntoView({ behavior: "instant" }); $("done").focus({ preventScroll: true }); });
+  }
   $("again").addEventListener("click", () => { $("done").hidden = true; $("order-grid").hidden = false; $("menu").scrollIntoView(); });
 
+  if (SHOP.logo) document.querySelectorAll(".brand").forEach(b => {
+    const img = new Image(); img.alt = "Fairy Popmother";
+    img.onload = () => b.replaceChildren(img); // keeps the text if the logo file is missing
+    img.src = SHOP.logo;
+  });
   if (SHOP.contactEmail) { const a = $("foot-mail"); a.href = "mailto:" + SHOP.contactEmail; a.textContent = SHOP.contactEmail; a.hidden = false; }
   drawLines();
 })();
